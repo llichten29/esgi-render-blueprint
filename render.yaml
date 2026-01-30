@@ -8,14 +8,12 @@ services:
     region: frankfurt
     envVars:
       - key: DATABASE_URL
-        fromDatabase: # Reference a property of a database (see available properties below)
-          name: mydatabase
+        fromDatabase:
+          name: esgi-render-blueprint-database
           property: connectionString
 
 databases: 
   - name: esgi-render-blueprint-database
     plan: free
     region: frankfurt
-    databaseName: mydatabase
-
 

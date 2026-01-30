@@ -1,0 +1,21 @@
+services:
+  - name: esgi-render-blueprint
+    type: web
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    region: frankfurt
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase: # Reference a property of a database (see available properties below)
+          name: mydatabase
+          property: connectionString
+
+databases: 
+  - name: esgi-render-blueprint-database
+    plan: free
+    region: frankfurt
+    databaseName: mydatabase
+
+
